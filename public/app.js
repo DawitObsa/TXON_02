@@ -41,3 +41,10 @@ form.addEventListener("submit", async (event) => {
 
 search.addEventListener("input", render);
 loadStudents();
+
+
+const studentStream = new EventSource("/api/students/stream");
+studentStream.onmessage = (event) => {
+  students = JSON.parse(event.data);
+  render();
+};
