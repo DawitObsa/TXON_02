@@ -3,21 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TXON Student Directory</title>
+  <meta name="description" content="TXON student directory">
+  <title>Orbit Roster — TXON 02</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="container">
-    <p class="eyebrow">TXON · WEEK 02</p>
-    <h1>Student <span>Directory</span></h1>
-    <p class="intro">View students stored in a local JSON file and add new names through the Express API.</p>
-    <form id="student-form">
-      <input name="name" required placeholder="Student name" aria-label="Student name">
-      <button>Add student</button>
-    </form>
-    <p id="status" role="status"></p>
-    <section id="students" class="list" aria-live="polite"></section>
-  </main>
+  <div class="shell">
+    <aside class="side"><a class="brand" href="#"><span>O</span> ORBIT<span class="dot">.</span></a><p class="side-label">LEARNING OS / 02</p><nav><a class="active" href="#roster">◈ <span>Student roster</span></a><a href="#add">＋ <span>Add a student</span></a></nav><div class="side-note"><span>●</span><b>JSON storage online</b><small>Your directory is synced locally through Express.</small></div><div class="side-foot">TXON / FULL STACK<br>INTERNSHIP</div></aside>
+    <main class="main">
+      <header class="topbar"><span class="crumb">WORKSPACE / DIRECTORY</span><span class="status"><i></i> API CONNECTED</span></header>
+      <section class="intro"><div><p class="eyebrow">WEEK 02 · TASK 02</p><h1>People who<br><em>keep learning.</em></h1><p class="sub">A living roster for a curious cohort. Add a name, watch it join the constellation.</p></div><div class="orbit-mark"><span>02</span><i></i><b></b></div></section>
+      <section class="stats"><div class="stat"><small>ROSTER SIZE</small><strong id="count">—</strong><span>students indexed</span></div><div class="stat"><small>STORAGE</small><strong>JSON</strong><span>simple + transparent</span></div><div class="stat"><small>ENDPOINT</small><strong>REST</strong><span>GET + POST ready</span></div></section>
+      <section class="workspace" id="roster">
+        <div class="panel add-panel" id="add"><div class="panel-head"><span class="panel-kicker">NEW ENTRY</span><span class="key">⌘ K</span></div><h2>Bring someone<br>into the room.</h2><p>Names are written to the local JSON file and appear instantly in the roster.</p><form id="student-form"><label for="name">FULL NAME</label><div class="input-row"><input id="name" name="name" required placeholder="e.g. Aisha Mohammed"><button type="submit">Add <b>↗</b></button></div><p id="status" role="status"></p></form></div>
+        <div class="panel roster-panel"><div class="panel-head"><span class="panel-kicker">ALL STUDENTS</span><div class="search-wrap">⌕ <input id="search" placeholder="Filter roster..." aria-label="Filter roster"></div></div><div id="students" class="student-list" aria-live="polite"></div><div class="list-foot"><span id="visible-count">Loading directory...</span><span>LOCAL DATASET / V1</span></div></div>
+      </section>
+    </main>
+  </div>
   <script src="app.js"></script>
 </body>
 </html>
